@@ -1,0 +1,26 @@
+name: hep-ss
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - jupyterlab
+  - uproot
+  - awkward
+  - vector
+  - hist
+  - mplhep
+  - pyyaml
+  - aiohttp
+  - requests
+  - psutil
+  - nbstripout
+  - iminuit
+  - scikit-learn
+  - xgboost
+  - pip
+  - pip:
+      - zfit
+      - -e .
