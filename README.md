@@ -5,7 +5,7 @@ Repositorio de trabajo del servicio social (6 meses, unas 20 h/semana) en el gru
 | Mes | Tema | Programa |
 | --- | --- | --- |
 | 1 | Fundamentos y CMS Open Data: uproot, awkward, masa invariante, selecciones | [docs/programa_mes1.md](docs/programa_mes1.md) |
-| 2 | Estadística y ajustes con zfit: χ² vs verosimilitud, ajustes extendidos, toys | por publicar |
+| 2 | Estadística y ajustes con zfit: χ² vs verosimilitud, ajustes extendidos, toys | [docs/programa_mes2.md](docs/programa_mes2.md) |
 | 3 | Machine learning: BDT con XGBoost, validación, corte óptimo | por publicar |
 | 4–5 | Proyecto dentro del análisis del grupo | por definir con el supervisor |
 | 6 | Cierre, documentación e informe final | por definir |
@@ -75,7 +75,7 @@ Los resultados intermedios se guardan en archivos `.root` dentro de `data/` (que
 ├── docs/                # programa de cada mes y textos (contexto.md, ...)
 ├── notebooks/
 │   ├── mes1/            # 00_entorno_y_contexto, 01_intro_uproot, 02_masa_invariante, 03_seleccion
-│   ├── mes2/
+│   ├── mes2/            # 04_chi2_vs_nll, 05_zfit_extendido, 06_toys, 06b_psi2s_restricciones
 │   └── mes3/
 ├── src/hepss/           # funciones reutilizables (lectura, cinemática, selección, gráficas)
 ├── configs/             # cortes y rutas en YAML, no en el código

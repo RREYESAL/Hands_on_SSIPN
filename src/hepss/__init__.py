@@ -5,4 +5,4 @@ Regla del repositorio: cuando una función se usa en dos notebooks, se mueve aqu
 
 __version__ = "0.1.0"
 
-from . import cinematica, constantes, graficas, io, seleccion, sintetico  # noqa: F401
+from . import ajustes, cinematica, constantes, graficas, io, seleccion, sintetico  # noqa: F401

@@ -130,3 +130,36 @@ def zip_muones(eventos, prefijo="Muon"):
     """Agrupa las ramas Muon_* en un registro: eventos.Muon_pt -> muones.pt."""
     campos = {c[len(prefijo) + 1:]: eventos[c] for c in eventos.fields if c.startswith(prefijo + "_")}
     return ak.zip(campos)
+
+
+def guardar_candidatos(ruta, ramas, origen, arbol="Candidatos"):
+    """Escribe un archivo ROOT con un TTree de candidatos y el origen de los datos.
+
+    TODO (semana 5, E5.2): mueve aquí el código de escritura de tu notebook ``04_chi2_vs_nll``.
+
+    Especificación (los notebooks 05, 06 y 06b la usan así):
+
+    * ``ramas``: diccionario ``{nombre: array de numpy}``, todos de la misma longitud.
+    * Crea (o sobrescribe) ``ruta`` con ``uproot.recreate``; crea la carpeta si no existe.
+    * Escribe un ``TTree`` llamado ``arbol`` con una branch por entrada de ``ramas``
+      (``f.mktree`` + ``.extend``; no ``f[arbol] = ramas``, que escribe un RNTuple).
+    * Guarda también ``origen`` (``"opendata"`` o ``"sintetico"``) como ``f["origen"] = origen``.
+    * Devuelve la ruta.
+    """
+    raise NotImplementedError("E5.2: implementa hepss.io.guardar_candidatos")
+
+
+def leer_candidatos(ruta, ramas=None, rango=None, arbol="Candidatos"):
+    """Lee un TTree de candidatos escrito por ``guardar_candidatos``.
+
+    TODO (semana 5, E5.2).
+
+    Especificación:
+
+    * ``ramas``: lista de branches a leer; por defecto todas.
+    * ``rango``: tupla ``(lo, hi)``; si se da, devuelve solo los candidatos con ``lo < masa < hi``
+      (la branch ``masa`` se lee aunque no esté en ``ramas``).
+    * Devuelve ``(cand, origen)``: ``cand`` es un diccionario ``{nombre: array de numpy}`` y
+      ``origen`` es el texto guardado en ``f["origen"]`` convertido a ``str``.
+    """
+    raise NotImplementedError("E5.2: implementa hepss.io.leer_candidatos")
