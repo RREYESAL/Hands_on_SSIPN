@@ -4,20 +4,21 @@ Al final del mes 1 reconstruyes tú solo el espectro de masa invariante μ⁺μ�
 
 ## Resumen del mes
 
-El mes tiene 5 semanas (0 a 4) de unas 20 h cada una. Cada ejercicio trae una **verificación**: una condición numérica que compruebas con un `assert` antes de abrir el PR. Las celdas de verificación ya están escritas en los notebooks: no las borres ni las relajes. Si una verificación falla, primero intenta corregirlo tú; pregunta al supervisor solo si sigue fallando después de anotarlo en la bitácora.
+El mes tiene 5 semanas (0 a 4) de unas 20 h cada una. Cada ejercicio trae una **verificación**: una condición numérica que compruebas con un `assert` antes de hacer push a tu rama. Las celdas de verificación ya están escritas en los notebooks: no las borres ni las relajes. Si una verificación falla, primero intenta corregirlo tú; pregunta al supervisor solo si sigue fallando después de anotarlo en la bitácora.
 
 | Semana | Tema | Entregable |
 | --- | --- | --- |
 | 0 | Entorno y repositorio | Entorno que instala sin errores y `00_entorno_y_contexto.ipynb` (parte E0) |
-| 1 | Contexto físico y git | `bitacora.md` con resumen de lecturas, `docs/contexto.md` y primer PR |
+| 1 | Contexto físico y git | `bitacora.md` con resumen de lecturas, `docs/contexto.md` y primer push a tu rama |
 | 2 | Leer NanoAOD con uproot y awkward | `notebooks/mes1/01_intro_uproot.ipynb` |
 | 3 | Masa invariante | `notebooks/mes1/02_masa_invariante.ipynb` |
 | 4 | Selecciones y datos vs MC | `notebooks/mes1/03_seleccion.ipynb` + presentación de 10 min |
 
 **Reglas fijas del mes**
 
-- Ritmo: lunes PR + bitácora, martes revisión asíncrona, miércoles reunión de 30 min.
-- Una rama por semana (`semana-02-uproot`) y un PR por entregable. Notebooks con salidas limpias; nunca subir archivos `.root`.
+- Ritmo: lunes push a tu rama + bitácora, martes revisión asíncrona, miércoles reunión de 30 min.
+- Cada estudiante trabaja en su propia rama `alumno-<nombre>` y nunca hace merge ni PR hacia `main` (cada quien avanza a su ritmo). Un commit por entregable con mensaje `Semana NN: ...`. Notebooks con salidas limpias; nunca subir archivos `.root` (van en `data/`, que git ignora).
+- Los resultados intermedios (histogramas, variables por candidato) se guardan en archivos `.root`: histogramas como `TH1` y variables como branches de un `TTree`.
 - Toda función usada en dos notebooks se mueve a `src/hepss/`.
 - La bitácora tiene siempre tres apartados: *qué hice*, *qué no entendí*, *qué sigue*. Una duda sin anotar en la bitácora no se responde en la reunión.
 
@@ -37,11 +38,11 @@ Hay dos rutas equivalentes: **A, laptop con conda** y **B, Google Colab** (si no
 
 | Ejercicio | Ruta A: laptop con conda | Ruta B: Google Colab | Verificación |
 | --- | --- | --- | --- |
-| E0.1 Repositorio | Clonar este repositorio (o tu fork, según acuerdes con tu supervisor) y revisar que tenga la estructura del programa | Lo mismo desde la web de GitHub; poner la URL en `REPO_URL` de la primera celda de cada notebook | La celda de E0.1 pasa |
+| E0.1 Repositorio | Clonar este repositorio, crear tu rama `alumno-<tu-nombre>` y subirla (`git push -u origin alumno-<tu-nombre>`); revisar que tenga la estructura del programa | Crear la rama desde la web de GitHub y poner su nombre en `RAMA` de la primera celda de cada notebook | La rama aparece en GitHub y la celda de E0.1 pasa |
 | E0.2 Entorno | Instalar Miniforge y `conda env create -f environment.yml` | Primera celda de cada notebook: instala las librerías con pip; reiniciar la sesión si Colab lo pide | `import uproot, awkward, vector, hist, mplhep, zfit, xgboost` sin errores |
 | E0.3 Paquete `hepss` | `pip install -e .` dentro del entorno (ya incluido en `environment.yml`) | La celda de configuración clona el repo y añade `src/` a `sys.path` | `import hepss` funciona en una sesión nueva |
-| E0.4 Notebooks limpios | `nbstripout --install` en el repo, commit y push desde terminal | *Editar → Borrar todas las salidas* y *Archivo → Guardar una copia en GitHub* en una rama nueva | El commit aparece en la rama, sin salidas |
-| E0.5 Resultados intermedios | Guardar histogramas (`.pkl` o `.npz`) en `data/` | Montar Google Drive y guardarlos ahí | Recuperas un histograma guardado sin volver a leer datos |
+| E0.4 Notebooks limpios | `nbstripout --install` en el repo, commit y push desde terminal | *Editar → Borrar todas las salidas* y *Archivo → Guardar una copia en GitHub* en tu rama | El commit aparece en tu rama, sin salidas |
+| E0.5 Resultados intermedios | Guardar en `data/ejemplo.root` un `TTree` con branches y un histograma (`TH1`) con uproot | Montar Google Drive y guardar ahí el `.root` | Recuperas el histograma y las branches sin volver a generar los datos |
 | E0.6 Bitácora | Primera entrada de `bitacora.md` | Igual, editando en la web de GitHub | Tiene los tres apartados fijos |
 
 Notas para la ruta B: la sesión de Colab se borra tras un rato inactiva o tras varias horas, así que todo lo que importe vive en GitHub o en Drive. Si hace falta un token de GitHub, va en *Secretos* de Colab (ícono de llave), nunca en el notebook. Los archivos de `src/hepss/` se editan en la web de GitHub o con `!git` desde el notebook.
@@ -59,8 +60,8 @@ Lecturas (unas 8 h en total):
 
 | Ejercicio | Qué hacer | Verificación |
 | --- | --- | --- |
-| E1.1 | Crear la rama `semana-01-contexto`, modificar el README (ruta elegida, cómo instalar) y abrir un PR | El PR existe y tiene descripción |
-| E1.2 | Provocar y resolver a propósito un conflicto de merge en una rama de prueba | Lo describes en la bitácora con los comandos usados |
+| E1.1 | En tu rama `alumno-<tu-nombre>`, modificar el README (ruta elegida, cómo instalar), commit con mensaje descriptivo y push | El commit aparece en tu rama en GitHub |
+| E1.2 | Provocar y resolver a propósito un conflicto de merge en una rama de prueba creada desde tu rama (sin subirla) | Lo describes en la bitácora con los comandos usados |
 | E1.3 | Escribir en `docs/contexto.md` (máximo una página): qué es un mesón Bs, por qué se estudian Bs→J/ψφ y Bs→μ⁺μ⁻, y por qué el J/ψ se reconstruye con dos muones | Contiene masa y vida media del Bs con fuente (PDG) |
 | E1.4 | Dibujar a mano o en texto la secuencia detector → trigger → reconstrucción → NanoAOD → notebook | Cada paso tiene una frase sobre qué información se pierde o se gana |
 | E1.5 | Calcular la distancia media de vuelo de un Bs con pT = 10 GeV (usar cτ del PDG y βγ = p/m) | Resultado del orden de 1 mm; explicas por qué eso permite separar señal de fondo |

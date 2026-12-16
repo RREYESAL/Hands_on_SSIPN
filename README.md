@@ -28,23 +28,41 @@ jupyter lab
 
 **Ruta B: Google Colab**
 
-Abre un notebook de `notebooks/mes1/` en Colab (*Archivo → Abrir cuaderno → GitHub*) y corre la primera celda: instala las librerías, clona el repositorio y deja `hepss` importable. Si trabajas en un fork, cambia `REPO_URL` en esa celda por la URL de tu fork.
+Abre un notebook de `notebooks/mes1/` en Colab (*Archivo → Abrir cuaderno → GitHub*) y corre la primera celda: instala las librerías, clona el repositorio y deja `hepss` importable. Antes de correrla, pon el nombre de tu rama personal en `RAMA` (ver abajo) para que Colab clone tu rama y no `main`.
 
 Ruta elegida: _(completar en la semana 0)_
 
 ## Cómo trabajar
 
-1. Cada semana, crea una rama (`semana-02-uproot`) desde `main`.
+Este repositorio lo usan varios estudiantes a la vez y cada quien avanza a su ritmo, así que **cada estudiante trabaja en su propia rama** y nadie hace merge ni *pull request* hacia `main`. `main` solo tiene el material del programa y lo actualiza el supervisor.
+
+Una sola vez, al empezar (semana 0):
+
+```bash
+git clone https://github.com/RREYESAL/Hands_on_SSIPN.git
+cd Hands_on_SSIPN
+git switch -c alumno-<tu-nombre>          # por ejemplo alumno-ana
+git push -u origin alumno-<tu-nombre>
+```
+
+Para poder hacer push necesitas que el supervisor te agregue como colaborador del repositorio. En Colab, crea la rama desde la web de GitHub (botón de ramas → *Create branch* a partir de `main`).
+
+Cada semana:
+
+1. Trabaja siempre en tu rama (`git switch alumno-<tu-nombre>`; `git status` te dice en cuál estás).
 2. Abre el notebook de la semana y completa las celdas marcadas con `# TODO`. Las celdas de **verificación** (con `assert`) ya están escritas: no las borres ni cambies las tolerancias.
 3. Si una verificación falla, intenta corregirlo tú primero. Si sigue fallando, anótalo en `bitacora.md` en *qué no entendí*.
-4. El lunes: commit con las salidas limpias, push y PR hacia `main`, y entrada nueva en `bitacora.md`.
+4. El lunes: entrada nueva en `bitacora.md`, commit con las salidas limpias y un mensaje `Semana NN: ...`, y `git push` a tu rama. El supervisor revisa tu rama en GitHub y deja comentarios en los commits.
 5. Cuando una función se usa en dos notebooks, se mueve a `src/hepss/`. Algunas ya tienen un esqueleto con su especificación (`raise NotImplementedError`): impleméntalas cuando el programa lo pida.
+6. Cuando el supervisor agregue material nuevo a `main` (por ejemplo, el mes 2), tráelo a tu rama con `git fetch origin` y `git merge origin/main`.
 
 ## Datos
 
 `hepss.io.abrir_events` intenta leer CMS Open Data por HTTPS (y por XRootD si `fsspec-xrootd` está instalado). Si no puede (sin red, servidor caído, rutas sin configurar), genera una vez un archivo sintético en `data/` con las mismas ramas, avisa con un warning y las gráficas llevan la etiqueta *Simulación sintética*. Para forzar los datos sintéticos: `HEPSS_SINTETICO=1`.
 
 Las rutas de las muestras están en `configs/datos.yaml`. Nunca se suben datos ni archivos `.root` al repositorio.
+
+Los resultados intermedios se guardan en archivos `.root` dentro de `data/` (que git ignora): las variables por evento o por candidato como *branches* de un `TTree` (con `uproot.recreate` y `f.mktree(...)`) y los histogramas como `TH1` (`f["h_masa"] = h`). Así se leen igual con uproot o con ROOT.
 
 ## Estructura
 
@@ -67,6 +85,6 @@ Las rutas de las muestras están en `configs/datos.yaml`. Nunca se suben datos n
 
 ## Reglas de git
 
-- Una rama por tarea semanal y un *pull request* para la revisión.
+- Una rama por estudiante (`alumno-<nombre>`); nunca merge ni *pull request* hacia `main`, y nunca push a la rama de otra persona.
 - Nunca subir datos ni archivos ROOT; sí subir notebooks con las salidas limpias.
 - Nada de rutas absolutas de tu computadora en el código.
