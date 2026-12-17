@@ -66,12 +66,12 @@ def _respaldo(nombre: str, **kw):
 
 
 def abrir_events(nombre="dimuon2012", urls=None, timeout=30, timeout_lectura=600, **kw):
-    """Abre el árbol Events de una muestra; si falla, usa (y si hace falta genera) la sintética.
+    """Abre el tree Events de una muestra; si falla, usa (y si hace falta genera) la sintética.
 
     nombre: "dimuon2012", "datos2016" o "mc2016".
     urls: lista de rutas a intentar en orden (HTTPS, XRootD o archivo local).
     timeout: segundos para decidir si el servidor responde (al abrir el archivo).
-    timeout_lectura: segundos por petición al leer las ramas; leer 2 M eventos por HTTPS pide bloques
+    timeout_lectura: segundos por petición al leer las branches; leer 2 M eventos por HTTPS pide bloques
     de decenas de MB, que con una red lenta tardan más de ``timeout``.
     Devuelve (arbol, origen).
     """
@@ -119,7 +119,7 @@ def abrir_events(nombre="dimuon2012", urls=None, timeout=30, timeout_lectura=600
 
 
 def leer_muones(ruta="dimuon2012", n_eventos=2_000_000, ramas=None, urls=None, **kw):
-    """Lee las ramas de muones de los primeros ``n_eventos`` en un ``ak.Array``.
+    """Lee las branches de muones de los primeros ``n_eventos`` en un ``ak.Array``.
 
     TODO (semana 2, E2.7): mueve aquí el código de lectura de tu notebook ``01_intro_uproot``.
 
@@ -127,8 +127,8 @@ def leer_muones(ruta="dimuon2012", n_eventos=2_000_000, ramas=None, urls=None, *
 
     * ``ruta``: un nombre de muestra conocido (``"dimuon2012"``, ``"datos2016"``, ``"mc2016"``)
       o una URL/ruta a un archivo NanoAOD.
-    * ``ramas``: lista de ramas a leer; por defecto ``RAMAS_MUON``.
-    * Abre el árbol con ``abrir_events`` (así hereda el respaldo sintético) y lee con
+    * ``ramas``: lista de branches a leer; por defecto ``RAMAS_MUON``.
+    * Abre el tree con ``abrir_events`` (así hereda el respaldo sintético) y lee con
       ``arbol.arrays(ramas, entry_stop=n_eventos)``.
     * Devuelve la tupla ``(eventos, origen)``, con ``origen`` igual a ``"opendata"`` o ``"sintetico"``.
     """
@@ -136,7 +136,7 @@ def leer_muones(ruta="dimuon2012", n_eventos=2_000_000, ramas=None, urls=None, *
 
 
 def zip_muones(eventos, prefijo="Muon"):
-    """Agrupa las ramas Muon_* en un registro: eventos.Muon_pt -> muones.pt."""
+    """Agrupa las branches Muon_* en un registro: eventos.Muon_pt -> muones.pt."""
     campos = {c[len(prefijo) + 1:]: eventos[c] for c in eventos.fields if c.startswith(prefijo + "_")}
     return ak.zip(campos)
 

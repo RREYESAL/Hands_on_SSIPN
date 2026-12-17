@@ -1,7 +1,7 @@
-"""Ajustes de masa (mes 2): gráficas de ajuste con pulls y parámetros guardados en YAML.
+"""Fits de masa (mes 2): gráficas de fit con pulls y parámetros guardados en YAML.
 
-Regla del grupo: toda gráfica de un ajuste lleva el panel de pulls debajo. Un ajuste que
-"se ve bien" en escala lineal puede tener pulls sistemáticos en las colas.
+Regla del grupo: toda gráfica de un fit lleva el panel de pulls debajo. Un fit que
+"se ve bien" en escala lineal puede tener pulls sistemáticos en los tails.
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ def guardar_parametros(resultado, ruta, extra=None):
     """Guarda en YAML los parámetros flotantes de un ``zfit`` FitResult (valor y error de Hesse).
 
     ``extra``: diccionario ``{nombre: valor}`` con parámetros fijos que también se quieren guardar
-    (por ejemplo los ``n`` de las colas). Llama antes a ``resultado.hesse()``.
+    (por ejemplo los ``n`` de los tails). Llama antes a ``resultado.hesse()``.
     """
     salida = {}
     for p, info in resultado.params.items():
@@ -41,18 +41,18 @@ def cargar_parametros(ruta):
 
 def grafica_ajuste(masas, modelo, limites, nbins=60, origen="opendata", ruta=None,
                    etiqueta_x=r"$m_{\mu\mu}$ [GeV]", anio=2012, com=8):
-    """Gráfica de un ajuste extendido de zfit con panel de pulls. Devuelve ``(fig, pulls)``.
+    """Gráfica de un extended fit de zfit con panel de pulls. Devuelve ``(fig, pulls)``.
 
     TODO (semana 6, E6.3): implementa esta función; la usan los notebooks 05, 06 y 06b.
 
     Especificación:
 
-    * ``masas``: array de numpy con los datos ajustados; ``modelo``: un PDF **extendido** de zfit
-      (por ejemplo un ``SumPDF`` de PDFs extendidos); ``limites = (lo, hi)``.
+    * ``masas``: array de numpy con los datos ajustados; ``modelo``: un PDF **extended** de zfit
+      (por ejemplo un ``SumPDF`` de Extended PDFs); ``limites = (lo, hi)``.
     * Histograma de ``masas`` con ``nbins`` bins en ``limites``; datos como puntos con error √n.
     * Número esperado de eventos en cada bin: la integral de ``modelo.ext_pdf`` sobre el bin.
       Con la regla de Simpson basta: ``(f(lo) + 4 f(centro) + f(hi)) / 6 * ancho``.
-      (Ojo: ``ext_pdf(centro) * ancho`` sesga los pulls en el pico cuando hay muchos eventos.)
+      (Ojo: ``ext_pdf(centro) * ancho`` mete un bias en los pulls en el peak cuando hay muchos eventos.)
     * Dibuja el modelo total como curva y, si ``modelo`` tiene ``.pdfs``, cada componente con
       línea discontinua (leyenda: ``componente.label``).
     * Panel inferior (fig con dos ejes, el de abajo más pequeño y con el eje x compartido):

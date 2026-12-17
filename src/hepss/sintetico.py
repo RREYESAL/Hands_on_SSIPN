@@ -1,24 +1,24 @@
 """Generador de datos sintéticos con el mismo formato que CMS Open Data (NanoAOD).
 
 Se usa cuando no se puede leer CMS Open Data (sin red, red lenta o un servidor
-que bloquea el acceso). Los archivos que escribe tienen un árbol ``Events``
-con las mismas ramas que los archivos reales, así que el código de análisis es
+que bloquea el acceso). Los archivos que escribe tienen un tree ``Events``
+con las mismas branches que los archivos reales, así que el código de análisis es
 idéntico en ambos casos.
 
-**No son datos de CMS.** Es una simulación de juguete:
+**No son datos de CMS.** Es una toy simulation:
 
-* Resonancias con su masa y anchura del PDG, decaimiento isótropo a dos muones
+* Resonancias con su masa y width del PDG, decay isótropo a dos muones
   y un espectro de pT del padre de forma ``pT / (1 + (pT/p0)^2)^n``.
 * Continuo tipo Drell–Yan (ley de potencias en masa) y combinatorio con cargas
   aleatorias (da pares de igual carga).
-* Detector simplificado: aceptancia |η| < 2.4, umbral de pT del trigger,
-  eficiencia de reconstrucción del 97 % por muon y resolución en pT que empeora
+* Detector simplificado: acceptance |η| < 2.4, threshold de pT del trigger,
+  efficiency de reconstrucción del 97 % por muon y resolution en pT que empeora
   con |η| y con pT.
 * Para 2016: variables de calidad (``tightId``, ``pfRelIso04_all``, ``dxy``,
-  ``dz``), vértices primarios con *pile-up* distinto en datos y MC, y en el MC
+  ``dz``), primary vertices con *pile-up* distinto en datos y MC, y en el MC
   la *truth information* (``GenPart_*`` y ``Muon_genPartIdx``).
 
-Los números (fracciones, resoluciones, eficiencias) están elegidos para que las
+Los números (fracciones, resolutions, efficiencies) están elegidos para que las
 verificaciones del programa salgan con la misma lógica que con datos reales,
 no para reproducir CMS con precisión.
 
@@ -34,8 +34,8 @@ from pathlib import Path
 import awkward as ak
 import numpy as np
 
-# Tablas internas del generador (masas y anchuras del PDG 2024, GeV). Son solo para
-# generar datos de juguete: en los ejercicios busca tú los valores en https://pdg.lbl.gov.
+# Tablas internas del generador (masas y widths del PDG 2024, GeV). Son solo para
+# generar toy data: en los ejercicios busca tú los valores en https://pdg.lbl.gov.
 M_MU = 0.1056583755
 RESONANCIAS = {
     r"$\eta$": 0.547862,
@@ -91,7 +91,7 @@ def _muestrear_potencia(n, alfa, m_min, m_max, rng):
 
 
 def _decaer_dos_cuerpos(m, pt, y, phi, rng):
-    """Decaimiento isótropo padre -> mu mu y boost al laboratorio.
+    """Decay isótropo padre -> mu mu y boost al laboratorio.
 
     Devuelve dos tuplas (pt, eta, phi) de los muones.
     """
@@ -123,7 +123,7 @@ def _decaer_dos_cuerpos(m, pt, y, phi, rng):
 
 
 def _resolucion_relativa(pt, eta, factor=1.0):
-    """sigma(pT)/pT: ~0.8 % en el barril, ~2 % en los endcaps, crece con pT."""
+    """sigma(pT)/pT: ~0.8 % en el barrel, ~2 % en los endcaps, crece con pT."""
     a = 0.008 + 0.012 * (np.abs(eta) / 2.4) ** 2
     b = 1.0e-4 * pt
     return factor * np.hypot(a, b)
@@ -143,7 +143,7 @@ def _empaquetar(columnas, valido):
 
 
 def _escribir(ruta, ramas):
-    """Escribe un TTree 'Events' estilo NanoAOD (ramas nMuon, Muon_pt, ...)."""
+    """Escribe un TTree 'Events' estilo NanoAOD (branches nMuon, Muon_pt, ...)."""
     ruta = Path(ruta)
     ruta.parent.mkdir(parents=True, exist_ok=True)
     import uproot
@@ -190,7 +190,7 @@ def _bloque_2012(n, rng):
         if k == 0:
             continue
         if nombre == "combinatorio":
-            # dos muones independientes (por ejemplo de decaimientos de hadrones b/c y pi/K)
+            # dos muones independientes (por ejemplo de decays de hadrones b/c y pi/K)
             pt1[sel] = 3.0 + rng.exponential(2.5, k)
             pt2[sel] = 3.0 + rng.exponential(2.5, k)
             eta1[sel] = rng.uniform(-2.6, 2.6, k)
@@ -237,7 +237,7 @@ def _bloque_2012(n, rng):
     # ambos con pT > 3.5 GeV y |eta| < 2.4
     trig = (pt1 > 3.5) & (pt2 > 3.5) & (np.abs(eta1) < 2.4) & (np.abs(eta2) < 2.4)
 
-    # reconstrucción: aceptancia, umbral para llegar a las cámaras de muones y eficiencia
+    # reconstrucción: acceptance, threshold para llegar a las muon chambers y efficiency
     p = cols["pt"] * np.cosh(cols["eta"])
     llega = np.where(np.abs(cols["eta"]) < 1.2, cols["pt"] > 3.0, p > 3.0)
     reco = hay & (np.abs(cols["eta"]) < 2.4) & llega & (rng.uniform(size=hay.shape) < 0.97)
@@ -254,7 +254,7 @@ def _bloque_2012(n, rng):
 def generar_dimuon_2012(ruta, n_eventos=2_000_000, semilla=2012):
     """Escribe un archivo con el formato de Run2012BC_DoubleMuParked_Muons.root.
 
-    Ramas: nMuon, Muon_pt, Muon_eta, Muon_phi, Muon_mass, Muon_charge.
+    Branches: nMuon, Muon_pt, Muon_eta, Muon_phi, Muon_mass, Muon_charge.
     """
     rng = np.random.default_rng(semilla)
     bloques = []
@@ -295,7 +295,7 @@ def _bloque_2016(n, rng, es_mc, frac_fondo):
     q = np.zeros((n, 2), dtype=np.int32)
     q[:, 0], q[:, 1] = -1, 1
 
-    # fondo en datos: muones no aislados y desplazados (ttbar, QCD con hadrones b/c)
+    # background en datos: muones no aislados y desplazados (ttbar, QCD con hadrones b/c)
     kf = int(fondo.sum())
     gpt[fondo] = 12.0 + rng.exponential(14.0, (kf, 2))
     geta[fondo] = rng.uniform(-2.5, 2.5, (kf, 2))
@@ -310,7 +310,7 @@ def _bloque_2016(n, rng, es_mc, frac_fondo):
     npv = rng.poisson(lam).astype(np.int32)
     npv = np.maximum(npv, 1)
 
-    # --- extras: muones falsos o de decaimientos en vuelo (pi/K) ---
+    # --- extras: muones falsos o de decays in flight (pi/K) ---
     n_extra = rng.poisson(0.25, n)
     kmax = 2 + max(int(n_extra.max()), 1)
     pt = np.zeros((n, kmax)); eta = np.zeros((n, kmax)); ph = np.zeros((n, kmax))
@@ -318,7 +318,7 @@ def _bloque_2016(n, rng, es_mc, frac_fondo):
     pt[:, :2], eta[:, :2], ph[:, :2], carga[:, :2] = gpt, geta, gphi, q
     hay = np.zeros((n, kmax), dtype=bool)
     hay[:, :2] = True
-    tipo = np.zeros((n, kmax), dtype=np.int8)  # 0 = prompt de DY, 1 = fondo no aislado, 2 = extra/falso
+    tipo = np.zeros((n, kmax), dtype=np.int8)  # 0 = prompt de DY, 1 = background no aislado, 2 = extra/falso
     tipo[fondo, :2] = 1
     for j in range(kmax - 2):
         s = n_extra > j
@@ -332,7 +332,7 @@ def _bloque_2016(n, rng, es_mc, frac_fondo):
     gen_pt, gen_eta, gen_phi = pt.copy(), eta.copy(), ph.copy()
 
     # --- detector ---
-    factor = 1.0 if es_mc else 1.12          # los datos tienen algo peor resolución
+    factor = 1.0 if es_mc else 1.12          # los datos tienen algo peor resolution
     escala = 1.0 if es_mc else 0.9990        # y una pequeña desviación de escala
     pt = escala * pt * (1.0 + _resolucion_relativa(pt, eta, factor) * rng.normal(size=pt.shape))
     reco = hay & (np.abs(eta) < 2.4) & (pt > 3.0) & (rng.uniform(size=hay.shape) < 0.97)
@@ -369,7 +369,7 @@ def _bloque_2016(n, rng, es_mc, frac_fondo):
         gp_cols["pt"] = np.zeros((n, ng)); gp_cols["eta"] = np.zeros((n, ng)); gp_cols["phi"] = np.zeros((n, ng))
         gp_cols["mass"] = np.zeros((n, ng)); gp_cols["pdgId"] = np.zeros((n, ng), dtype=np.int32)
         gp_cols["pt"][dy, 0] = pt_z
-        gp_cols["eta"][dy, 0] = y  # aproximación: se guarda la rapidez como eta del bosón
+        gp_cols["eta"][dy, 0] = y  # aproximación: se guarda la rapidity como eta del bosón
         gp_cols["phi"][dy, 0] = phi
         gp_cols["mass"][dy, 0] = m
         gp_cols["pdgId"][:, 0] = 23
@@ -391,7 +391,7 @@ def _bloque_2016(n, rng, es_mc, frac_fondo):
             gp_cols["pdgId"][s, 3 + j] = rng.choice([-211, 211], mm)
             hay_gp[s, 3 + j] = True
         # Muon_genPartIdx: los muones duros apuntan a GenPart[1] y [2];
-        # los extras (decaimientos en vuelo) a un pion si hay, o -1
+        # los extras (decays in flight) a un pion si hay, o -1
         idx = np.full((n, kmax), -1, dtype=np.int32)
         idx[:, 0], idx[:, 1] = 1, 2
         for j in range(kmax - 2):
@@ -401,7 +401,7 @@ def _bloque_2016(n, rng, es_mc, frac_fondo):
         cuentas_gp = hay_gp.sum(axis=1)
         gen = {c: ak.unflatten(v[hay_gp], cuentas_gp) for c, v in gp_cols.items()}
         salida["GenPart"] = gen
-        # pesos de generador estilo NLO: una fracción negativa
+        # weights de generador estilo NLO: una fracción negativa
         salida["genWeight"] = np.where(rng.uniform(size=n) < 0.16, -1.0, 1.0).astype(np.float32)
 
     muones, cuentas = _empaquetar(cols, reco)

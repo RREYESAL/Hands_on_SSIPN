@@ -7,6 +7,6 @@ actualizan cada año: compruébalos en https://pdg.lbl.gov antes de citarlos.
 
 M_MU = 0.1056583755  # masa del muon [GeV], PDG 2024
 
-# TODO (semana 1, E1.5): masa del Bs0 [GeV] y su vida media [ps], del PDG.
+# TODO (semana 1, E1.5): masa del Bs0 [GeV] y el lifetime [ps], del PDG.
 # M_BS = ...
 # TAU_BS_PS = ...
