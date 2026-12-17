@@ -1,4 +1,4 @@
-"""Selecciones configuradas en YAML y tabla de cortes (cutflow), semana 4."""
+"""Selecciones configuradas en YAML y tabla de cuts (cutflow), semana 4."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ def cargar_config(ruta):
 
 
 def masa_par(mu):
-    """Masa invariante de los dos primeros muones de cada evento (GeV).
+    """Invariant mass de los dos primeros muones de cada evento (GeV).
 
     TODO (semana 4, E4.2): reutiliza ``hepss.cinematica.cuadrivectores``.
     Supone que todos los eventos de ``mu`` tienen al menos 2 muones.
@@ -26,24 +26,24 @@ def masa_par(mu):
 
 
 def aplicar_seleccion(muones, config, pesos=None):
-    """Aplica EN ORDEN los cortes del YAML y devuelve ``(muones_sel, mascara_eventos, cutflow, etapas)``.
+    """Aplica EN ORDEN los cuts del YAML y devuelve ``(muones_sel, mascara_eventos, cutflow, etapas)``.
 
     TODO (semana 4, E4.2). Especificación (el notebook 03 la usa así):
 
     * ``muones``: registro de awkward con campos ``pt, eta, phi, mass, charge, tightId, ...``
       (sale de ``hepss.io.zip_muones``).
     * ``config``: el diccionario de ``configs/seleccion_z.yaml``.
-    * ``pesos``: pesos por evento (MC) o None (datos: todos valen 1).
-    * Cortes por muon (``config["cortes_muon"]``): se quitan los muones que fallan; un evento
+    * ``pesos``: weights por evento (MC) o None (datos: todos valen 1).
+    * Cuts por muon (``config["cortes_muon"]``): se quitan los muones que fallan; un evento
       sigue vivo mientras le queden al menos 2 muones.
-    * Cortes por evento (``config["cortes_evento"]``): exactamente 2 muones, carga opuesta y
-      ventana de masa, en ese orden.
+    * Cuts por evento (``config["cortes_evento"]``): exactamente 2 muones, carga opuesta y
+      mass window, en ese orden.
     * ``muones_sel``: los muones que quedan en los eventos que pasan todo.
     * ``mascara_eventos``: arreglo booleano de numpy de longitud ``len(muones)``.
-    * ``cutflow``: ``pandas.DataFrame`` con una fila por etapa ("Inicial", un corte por muon,
-      y una por cada corte de evento) y columnas ``"Corte"``, ``"Eventos"``, ``"Suma de pesos"``,
+    * ``cutflow``: ``pandas.DataFrame`` con una fila por etapa ("Inicial", un cut por muon,
+      y una por cada cut de evento) y columnas ``"Corte"``, ``"Eventos"``, ``"Suma de pesos"``,
       ``"Eficiencia relativa"`` y ``"Eficiencia acumulada"``.
-    * ``etapas``: lista de ``(nombre, muones de los eventos vivos)`` tras cada corte, para graficar.
+    * ``etapas``: lista de ``(nombre, muones de los eventos vivos)`` tras cada cut, para graficar.
 
     La misma función, con el mismo YAML, se aplica a datos y a MC.
     """
