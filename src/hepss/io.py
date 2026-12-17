@@ -65,11 +65,14 @@ def _respaldo(nombre: str, **kw):
     raise ValueError(f"No hay respaldo sintético para '{nombre}'")
 
 
-def abrir_events(nombre="dimuon2012", urls=None, timeout=30, **kw):
+def abrir_events(nombre="dimuon2012", urls=None, timeout=30, timeout_lectura=600, **kw):
     """Abre el árbol Events de una muestra; si falla, usa (y si hace falta genera) la sintética.
 
     nombre: "dimuon2012", "datos2016" o "mc2016".
     urls: lista de rutas a intentar en orden (HTTPS, XRootD o archivo local).
+    timeout: segundos para decidir si el servidor responde (al abrir el archivo).
+    timeout_lectura: segundos por petición al leer las ramas; leer 2 M eventos por HTTPS pide bloques
+    de decenas de MB, que con una red lenta tardan más de ``timeout``.
     Devuelve (arbol, origen).
     """
     if urls is None:
@@ -90,8 +93,14 @@ def abrir_events(nombre="dimuon2012", urls=None, timeout=30, **kw):
                 motivos.append("XRootD no instalado (pip install fsspec-xrootd)")
                 continue
         try:
-            arbol = uproot.open(url, timeout=timeout)["Events"]
+            opciones = {"timeout": timeout}
+            if url.startswith("http"):
+                # usar el proxy HTTP(S) del sistema si lo hay (redes de universidad, contenedores)
+                opciones["client_kwargs"] = {"trust_env": True}
+            arbol = uproot.open(url, **opciones)["Events"]
             _ = arbol.num_entries  # fuerza la lectura de la cabecera
+            opciones["timeout"] = timeout_lectura
+            arbol = uproot.open(url, **opciones)["Events"]  # mismo archivo, timeout largo para leer
             print(f"[hepss] Leyendo CMS Open Data: {url}")
             return arbol, "opendata"
         except Exception as e:  # sin red, 403, timeout, etc.

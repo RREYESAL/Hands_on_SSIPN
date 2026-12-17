@@ -104,7 +104,7 @@ La aproximación de la derecha desprecia la masa del muon.
 | E3.2 | Calcular mμμ a mano con la fórmula sin masa (en `hepss.cinematica.masa_sin_masa`) | Para un evento de prueba con pT = (10, 10) GeV, Δη = 0, Δφ = π el resultado es 20 GeV |
 | E3.3 | Calcular mμμ con `vector` (`pt`, `eta`, `phi`, `mass`) sumando los cuadrivectores | Coincide con E3.2 a mejor que 0.1 % en al menos el 99 % de los pares con mμμ > 5 GeV; explicas en la bitácora por qué no en todos |
 | E3.4 | Graficar la diferencia relativa entre E3.2 y E3.3 en función de mμμ | Explicas por qué la diferencia crece cerca de 2mμ = 0.211 GeV |
-| E3.5 | Histograma de mμμ con bins logarítmicos (`hist.axis.Regular(..., transform=hist.axis.transform.log)`) y escala log en ambos ejes | Se ven al menos 7 picos |
+| E3.5 | Histograma de mμμ con bins logarítmicos (`hist.axis.Regular(..., transform=hist.axis.transform.log)`) y escala log en ambos ejes | Se ven al menos 6 picos (el η a 0.55 GeV necesita más de 2 M eventos de datos reales) |
 | E3.6 | Marcar η, ρ/ω, φ, J/ψ, ψ(2S), Υ(1S,2S,3S) y Z con sus masas del PDG | Cada etiqueta cae sobre un pico |
 | E3.7 | Medir la posición del pico de J/ψ, Υ(1S) y Z como el bin máximo en una ventana fina | J/ψ en 3.097 ± 0.01 GeV, Υ(1S) en 9.46 ± 0.05 GeV, Z en 91.2 ± 0.5 GeV |
 | E3.8 | Repetir el espectro de J/ψ (2.8 a 3.4 GeV) separando pares con ambos muones en el barril (\|η\| < 0.9) y ambos en el endcap (\|η\| > 1.2); estimar la anchura de cada pico | La anchura en el endcap es mayor que en el barril |
@@ -128,7 +128,7 @@ Se usa NanoAOD completo de 2016 porque el archivo de 2012 no trae variables de c
 | E4.7 | En MC, histograma de m(reco) − m(gen) para pares en barril (\|η\| < 0.9) y en endcap (\|η\| > 1.2) | La resolución en el endcap es peor que en el barril |
 | E4.8 | Preparar 4 o 5 diapositivas: datos usados, cortes, cutflow, comparación datos/MC, una conclusión | Presentas en 10 min sin leer las diapositivas |
 
-Antes de empezar la semana 4 el supervisor elige un archivo de cada muestra en [CMS Open Data](https://opendata.cern.ch) (búsqueda: `DoubleMuon Run2016` y `DYJetsToLL_M-50 NanoAODv9`) y pone las rutas en `configs/datos.yaml`. Leer uno solo con `entry_stop` es suficiente. Mientras no estén, el notebook usa el respaldo sintético.
+Las rutas de un archivo de cada muestra de [CMS Open Data](https://opendata.cern.ch) (`DoubleMuon` Run2016G y `DYJetsToLL_M-50` NanoAODv9) ya están en `configs/datos.yaml`. Leer uno solo con `entry_stop` es suficiente. Sin red, el notebook usa el respaldo sintético.
 
 ## Punto de control y preguntas del mes
 

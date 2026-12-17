@@ -38,7 +38,7 @@ Lecturas: revisión de *Statistics* del [PDG](https://pdg.lbl.gov) (secciones de
 | E5.1 | Seleccionar pares μ⁺μ⁻ (exactamente 2 muones de carga opuesta) en 2 M eventos y guardar los de 2.6 < mμμ < 4.2 GeV en `data/candidatos_dimuon.root`: `TTree` `Candidatos` con branches `masa`, `pt`, `pt1`, `eta1`, `pt2`, `eta2`, y el origen de los datos | Es un `TTree` con esas branches, más de 20 000 candidatos y el máximo en el J/ψ |
 | E5.2 | Implementar `hepss.io.guardar_candidatos` y `hepss.io.leer_candidatos` | Ida y vuelta de un archivo de prueba; lectura con rango de masa |
 | E5.3 | Escribir la pdf Gauss + exponencial normalizada en la ventana 2.95–3.25 GeV y su acumulada extendida | La integral en la ventana es 1 para varios valores de los parámetros |
-| E5.4 | Ajuste extendido sin binear (`ExtendedUnbinnedNLL`) de 2000 candidatos con iminuit; HESSE y MINOS; perfil de la verosimilitud en la masa | Ajuste válido, ns + nb = N, mu cerca de la masa del J/ψ, MINOS ≈ HESSE |
+| E5.4 | Ajuste extendido sin binear (`ExtendedUnbinnedNLL`) de 2000 candidatos con iminuit; HESSE y MINOS; perfil de la verosimilitud en la masa | Ajuste válido, ns + nb = N, mu a menos de 10 MeV de la masa del J/ψ, MINOS ≈ HESSE |
 | E5.5 | Ajustar con χ² de Neyman y con verosimilitud binneada para 10 a 400 bins; tabla y gráfica de ns contra número de bins | La verosimilitud binneada coincide con la sin binear; el χ² con 200 bins subestima ns en más de 2σ |
 
 Preguntas para la bitácora: ¿por qué el intervalo de 1σ es Δ(−2 ln L) = 1? ¿Por qué el χ² de Neyman subestima la señal con pocos eventos por bin y qué pasa con los bins vacíos?
@@ -56,7 +56,7 @@ Lecturas: tutoriales de [zfit](https://zfit.readthedocs.io) (*Introduction*, *Ex
 | E6.3 | Implementar `hepss.ajustes.grafica_ajuste`: datos, modelo, componentes y panel de pulls | Devuelve un pull por bin y guarda la figura |
 | E6.4 | Ajustar Crystal Ball + exponencial, doble CB + exponencial y doble CB + Chebyshev (n de las colas fijos en 10); tabla con Ns, χ²/ndf de los pulls y ΔNLL | Todos válidos; la doble CB describe mejor el pico que la Gaussiana |
 | E6.5 | Ajustar Gauss + exponencial por separado con los dos muones en el barril (\|η\| < 0.9) y en los endcaps (\|η\| > 1.2) | La anchura en los endcaps es mayor que en el barril |
-| E6.6 | Estimar la incertidumbre de Ns por elección de modelo y compararla con la estadística | Ambas calculadas; explicas cuál domina |
+| E6.6 | Comparar Ns entre modelos: forma del fondo (exponencial vs Chebyshev) y colas de la señal (CB vs doble CB), contra el error estadístico | Explicas cuáles diferencias cuentan como sistemática y por qué |
 | E6.7 | Guardar los parámetros del modelo nominal en `data/ajuste_jpsi.yaml` | El YAML tiene valores y errores de todos los parámetros |
 
 Preguntas para la bitácora: ¿qué patrón de pulls deja un modelo de señal demasiado estrecho en las colas? ¿Por qué la suma de los candidatos de todo el detector no es una Gaussiana?
