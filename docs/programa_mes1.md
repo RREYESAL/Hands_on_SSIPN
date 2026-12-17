@@ -4,20 +4,21 @@ Al final del mes 1 reconstruyes tú solo el espectro de masa invariante μ⁺μ�
 
 ## Resumen del mes
 
-El mes tiene 5 semanas (0 a 4) de unas 20 h cada una. Cada ejercicio trae una **verificación**: una condición numérica que compruebas con un `assert` antes de abrir el PR. Las celdas de verificación ya están escritas en los notebooks: no las borres ni las relajes. Si una verificación falla, primero intenta corregirlo tú; pregunta al supervisor solo si sigue fallando después de anotarlo en la bitácora.
+El mes tiene 5 semanas (0 a 4) de unas 20 h cada una. Cada ejercicio trae una **verificación**: una condición numérica que compruebas con un `assert` antes de hacer push a tu rama. Las celdas de verificación ya están escritas en los notebooks: no las borres ni las relajes. Si una verificación falla, primero intenta corregirlo tú; pregunta al supervisor solo si sigue fallando después de anotarlo en la bitácora.
 
 | Semana | Tema | Entregable |
 | --- | --- | --- |
 | 0 | Entorno y repositorio | Entorno que instala sin errores y `00_entorno_y_contexto.ipynb` (parte E0) |
-| 1 | Contexto físico y git | `bitacora.md` con resumen de lecturas, `docs/contexto.md` y primer PR |
+| 1 | Contexto físico y git | `bitacora.md` con resumen de lecturas, `docs/contexto.md` y primer push a tu rama |
 | 2 | Leer NanoAOD con uproot y awkward | `notebooks/mes1/01_intro_uproot.ipynb` |
 | 3 | Masa invariante | `notebooks/mes1/02_masa_invariante.ipynb` |
 | 4 | Selecciones y datos vs MC | `notebooks/mes1/03_seleccion.ipynb` + presentación de 10 min |
 
 **Reglas fijas del mes**
 
-- Ritmo: lunes PR + bitácora, martes revisión asíncrona, miércoles reunión de 30 min.
-- Una rama por semana (`semana-02-uproot`) y un PR por entregable. Notebooks con salidas limpias; nunca subir archivos `.root`.
+- Ritmo: lunes push a tu rama + bitácora, martes revisión asíncrona, miércoles reunión de 30 min.
+- Cada estudiante trabaja en su propia rama `alumno-<nombre>` y nunca hace merge ni PR hacia `main` (cada quien avanza a su ritmo). Un commit por entregable con mensaje `Semana NN: ...`. Notebooks con salidas limpias; nunca subir archivos `.root` (van en `data/`, que git ignora).
+- Los resultados intermedios (histogramas, variables por candidato) se guardan en archivos `.root`: histogramas como `TH1` y variables como branches de un `TTree`.
 - Toda función usada en dos notebooks se mueve a `src/hepss/`.
 - La bitácora tiene siempre tres apartados: *qué hice*, *qué no entendí*, *qué sigue*. Una duda sin anotar en la bitácora no se responde en la reunión.
 
@@ -37,11 +38,11 @@ Hay dos rutas equivalentes: **A, laptop con conda** y **B, Google Colab** (si no
 
 | Ejercicio | Ruta A: laptop con conda | Ruta B: Google Colab | Verificación |
 | --- | --- | --- | --- |
-| E0.1 Repositorio | Clonar este repositorio (o tu fork, según acuerdes con tu supervisor) y revisar que tenga la estructura del programa | Lo mismo desde la web de GitHub; poner la URL en `REPO_URL` de la primera celda de cada notebook | La celda de E0.1 pasa |
+| E0.1 Repositorio | Clonar este repositorio, crear tu rama `alumno-<tu-nombre>` y subirla (`git push -u origin alumno-<tu-nombre>`); revisar que tenga la estructura del programa | Crear la rama desde la web de GitHub y poner su nombre en `RAMA` de la primera celda de cada notebook | La rama aparece en GitHub y la celda de E0.1 pasa |
 | E0.2 Entorno | Instalar Miniforge y `conda env create -f environment.yml` | Primera celda de cada notebook: instala las librerías con pip; reiniciar la sesión si Colab lo pide | `import uproot, awkward, vector, hist, mplhep, zfit, xgboost` sin errores |
 | E0.3 Paquete `hepss` | `pip install -e .` dentro del entorno (ya incluido en `environment.yml`) | La celda de configuración clona el repo y añade `src/` a `sys.path` | `import hepss` funciona en una sesión nueva |
-| E0.4 Notebooks limpios | `nbstripout --install` en el repo, commit y push desde terminal | *Editar → Borrar todas las salidas* y *Archivo → Guardar una copia en GitHub* en una rama nueva | El commit aparece en la rama, sin salidas |
-| E0.5 Resultados intermedios | Guardar histogramas (`.pkl` o `.npz`) en `data/` | Montar Google Drive y guardarlos ahí | Recuperas un histograma guardado sin volver a leer datos |
+| E0.4 Notebooks limpios | `nbstripout --install` en el repo, commit y push desde terminal | *Editar → Borrar todas las salidas* y *Archivo → Guardar una copia en GitHub* en tu rama | El commit aparece en tu rama, sin salidas |
+| E0.5 Resultados intermedios | Guardar en `data/ejemplo.root` un `TTree` con branches y un histograma (`TH1`) con uproot | Montar Google Drive y guardar ahí el `.root` | Recuperas el histograma y las branches sin volver a generar los datos |
 | E0.6 Bitácora | Primera entrada de `bitacora.md` | Igual, editando en la web de GitHub | Tiene los tres apartados fijos |
 
 Notas para la ruta B: la sesión de Colab se borra tras un rato inactiva o tras varias horas, así que todo lo que importe vive en GitHub o en Drive. Si hace falta un token de GitHub, va en *Secretos* de Colab (ícono de llave), nunca en el notebook. Los archivos de `src/hepss/` se editan en la web de GitHub o con `!git` desde el notebook.
@@ -59,8 +60,8 @@ Lecturas (unas 8 h en total):
 
 | Ejercicio | Qué hacer | Verificación |
 | --- | --- | --- |
-| E1.1 | Crear la rama `semana-01-contexto`, modificar el README (ruta elegida, cómo instalar) y abrir un PR | El PR existe y tiene descripción |
-| E1.2 | Provocar y resolver a propósito un conflicto de merge en una rama de prueba | Lo describes en la bitácora con los comandos usados |
+| E1.1 | En tu rama `alumno-<tu-nombre>`, modificar el README (ruta elegida, cómo instalar), commit con mensaje descriptivo y push | El commit aparece en tu rama en GitHub |
+| E1.2 | Provocar y resolver a propósito un conflicto de merge en una rama de prueba creada desde tu rama (sin subirla) | Lo describes en la bitácora con los comandos usados |
 | E1.3 | Escribir en `docs/contexto.md` (máximo una página): qué es un mesón Bs, por qué se estudian Bs→J/ψφ y Bs→μ⁺μ⁻, y por qué el J/ψ se reconstruye con dos muones | Contiene masa y vida media del Bs con fuente (PDG) |
 | E1.4 | Dibujar a mano o en texto la secuencia detector → trigger → reconstrucción → NanoAOD → notebook | Cada paso tiene una frase sobre qué información se pierde o se gana |
 | E1.5 | Calcular la distancia media de vuelo de un Bs con pT = 10 GeV (usar cτ del PDG y βγ = p/m) | Resultado del orden de 1 mm; explicas por qué eso permite separar señal de fondo |
@@ -103,7 +104,7 @@ La aproximación de la derecha desprecia la masa del muon.
 | E3.2 | Calcular mμμ a mano con la fórmula sin masa (en `hepss.cinematica.masa_sin_masa`) | Para un evento de prueba con pT = (10, 10) GeV, Δη = 0, Δφ = π el resultado es 20 GeV |
 | E3.3 | Calcular mμμ con `vector` (`pt`, `eta`, `phi`, `mass`) sumando los cuadrivectores | Coincide con E3.2 a mejor que 0.1 % en al menos el 99 % de los pares con mμμ > 5 GeV; explicas en la bitácora por qué no en todos |
 | E3.4 | Graficar la diferencia relativa entre E3.2 y E3.3 en función de mμμ | Explicas por qué la diferencia crece cerca de 2mμ = 0.211 GeV |
-| E3.5 | Histograma de mμμ con bins logarítmicos (`hist.axis.Regular(..., transform=hist.axis.transform.log)`) y escala log en ambos ejes | Se ven al menos 7 picos |
+| E3.5 | Histograma de mμμ con bins logarítmicos (`hist.axis.Regular(..., transform=hist.axis.transform.log)`) y escala log en ambos ejes | Se ven al menos 6 picos (el η a 0.55 GeV necesita más de 2 M eventos de datos reales) |
 | E3.6 | Marcar η, ρ/ω, φ, J/ψ, ψ(2S), Υ(1S,2S,3S) y Z con sus masas del PDG | Cada etiqueta cae sobre un pico |
 | E3.7 | Medir la posición del pico de J/ψ, Υ(1S) y Z como el bin máximo en una ventana fina | J/ψ en 3.097 ± 0.01 GeV, Υ(1S) en 9.46 ± 0.05 GeV, Z en 91.2 ± 0.5 GeV |
 | E3.8 | Repetir el espectro de J/ψ (2.8 a 3.4 GeV) separando pares con ambos muones en el barril (\|η\| < 0.9) y ambos en el endcap (\|η\| > 1.2); estimar la anchura de cada pico | La anchura en el endcap es mayor que en el barril |
@@ -127,7 +128,7 @@ Se usa NanoAOD completo de 2016 porque el archivo de 2012 no trae variables de c
 | E4.7 | En MC, histograma de m(reco) − m(gen) para pares en barril (\|η\| < 0.9) y en endcap (\|η\| > 1.2) | La resolución en el endcap es peor que en el barril |
 | E4.8 | Preparar 4 o 5 diapositivas: datos usados, cortes, cutflow, comparación datos/MC, una conclusión | Presentas en 10 min sin leer las diapositivas |
 
-Antes de empezar la semana 4 el supervisor elige un archivo de cada muestra en [CMS Open Data](https://opendata.cern.ch) (búsqueda: `DoubleMuon Run2016` y `DYJetsToLL_M-50 NanoAODv9`) y pone las rutas en `configs/datos.yaml`. Leer uno solo con `entry_stop` es suficiente. Mientras no estén, el notebook usa el respaldo sintético.
+Las rutas de un archivo de cada muestra de [CMS Open Data](https://opendata.cern.ch) (`DoubleMuon` Run2016G y `DYJetsToLL_M-50` NanoAODv9) ya están en `configs/datos.yaml`. Leer uno solo con `entry_stop` es suficiente. Sin red, el notebook usa el respaldo sintético.
 
 ## Punto de control y preguntas del mes
 

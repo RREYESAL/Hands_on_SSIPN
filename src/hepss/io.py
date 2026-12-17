@@ -65,11 +65,14 @@ def _respaldo(nombre: str, **kw):
     raise ValueError(f"No hay respaldo sintético para '{nombre}'")
 
 
-def abrir_events(nombre="dimuon2012", urls=None, timeout=30, **kw):
+def abrir_events(nombre="dimuon2012", urls=None, timeout=30, timeout_lectura=600, **kw):
     """Abre el árbol Events de una muestra; si falla, usa (y si hace falta genera) la sintética.
 
     nombre: "dimuon2012", "datos2016" o "mc2016".
     urls: lista de rutas a intentar en orden (HTTPS, XRootD o archivo local).
+    timeout: segundos para decidir si el servidor responde (al abrir el archivo).
+    timeout_lectura: segundos por petición al leer las ramas; leer 2 M eventos por HTTPS pide bloques
+    de decenas de MB, que con una red lenta tardan más de ``timeout``.
     Devuelve (arbol, origen).
     """
     if urls is None:
@@ -90,8 +93,14 @@ def abrir_events(nombre="dimuon2012", urls=None, timeout=30, **kw):
                 motivos.append("XRootD no instalado (pip install fsspec-xrootd)")
                 continue
         try:
-            arbol = uproot.open(url, timeout=timeout)["Events"]
+            opciones = {"timeout": timeout}
+            if url.startswith("http"):
+                # usar el proxy HTTP(S) del sistema si lo hay (redes de universidad, contenedores)
+                opciones["client_kwargs"] = {"trust_env": True}
+            arbol = uproot.open(url, **opciones)["Events"]
             _ = arbol.num_entries  # fuerza la lectura de la cabecera
+            opciones["timeout"] = timeout_lectura
+            arbol = uproot.open(url, **opciones)["Events"]  # mismo archivo, timeout largo para leer
             print(f"[hepss] Leyendo CMS Open Data: {url}")
             return arbol, "opendata"
         except Exception as e:  # sin red, 403, timeout, etc.
@@ -130,3 +139,36 @@ def zip_muones(eventos, prefijo="Muon"):
     """Agrupa las ramas Muon_* en un registro: eventos.Muon_pt -> muones.pt."""
     campos = {c[len(prefijo) + 1:]: eventos[c] for c in eventos.fields if c.startswith(prefijo + "_")}
     return ak.zip(campos)
+
+
+def guardar_candidatos(ruta, ramas, origen, arbol="Candidatos"):
+    """Escribe un archivo ROOT con un TTree de candidatos y el origen de los datos.
+
+    TODO (semana 5, E5.2): mueve aquí el código de escritura de tu notebook ``04_chi2_vs_nll``.
+
+    Especificación (los notebooks 05, 06 y 06b la usan así):
+
+    * ``ramas``: diccionario ``{nombre: array de numpy}``, todos de la misma longitud.
+    * Crea (o sobrescribe) ``ruta`` con ``uproot.recreate``; crea la carpeta si no existe.
+    * Escribe un ``TTree`` llamado ``arbol`` con una branch por entrada de ``ramas``
+      (``f.mktree`` + ``.extend``; no ``f[arbol] = ramas``, que escribe un RNTuple).
+    * Guarda también ``origen`` (``"opendata"`` o ``"sintetico"``) como ``f["origen"] = origen``.
+    * Devuelve la ruta.
+    """
+    raise NotImplementedError("E5.2: implementa hepss.io.guardar_candidatos")
+
+
+def leer_candidatos(ruta, ramas=None, rango=None, arbol="Candidatos"):
+    """Lee un TTree de candidatos escrito por ``guardar_candidatos``.
+
+    TODO (semana 5, E5.2).
+
+    Especificación:
+
+    * ``ramas``: lista de branches a leer; por defecto todas.
+    * ``rango``: tupla ``(lo, hi)``; si se da, devuelve solo los candidatos con ``lo < masa < hi``
+      (la branch ``masa`` se lee aunque no esté en ``ramas``).
+    * Devuelve ``(cand, origen)``: ``cand`` es un diccionario ``{nombre: array de numpy}`` y
+      ``origen`` es el texto guardado en ``f["origen"]`` convertido a ``str``.
+    """
+    raise NotImplementedError("E5.2: implementa hepss.io.leer_candidatos")
