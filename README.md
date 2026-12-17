@@ -91,8 +91,11 @@ Los resultados intermedios se guardan en archivos `.root` dentro de `data/` (que
 
 ## Terminología
 
+Para entender el código de análisis del grupo (RDataFrame, selección con matching, fit de masa con zfit) lee [docs/guia_codigo_grupo.md](docs/guia_codigo_grupo.md).
+
 El material está en español, pero los términos técnicos de física de partículas se dejan en inglés, como se usan en el grupo, en CMS y en la literatura. Así reconoces los términos cuando leas papers, código del grupo o documentación de ROOT, zfit y Scikit-HEP.
 
+<!-- terminologia:off -->
 | Se escribe | En lugar de |
 |---|---|
 | likelihood, maximum likelihood, binned / unbinned, extended | verosimilitud, máxima verosimilitud, binneado / sin binear, extendido |
@@ -106,5 +109,6 @@ El material está en español, pero los términos técnicos de física de partí
 | barrel, endcap, muon chambers, resolution, acceptance, threshold | barril, tapa, cámaras de muones, resolución, aceptancia, umbral |
 | decay, lifetime, branching fraction, cross section, final state radiation | decaimiento, vida media, fracción de decaimiento, sección eficaz, radiación de estado final |
 | Gaussian constraint, toy, pull, yield, control channel | restricción gaussiana, pseudoexperimento, residuo normalizado, rendimiento, canal de control |
+<!-- terminologia:on -->
 
 Los nombres de variables y funciones en el código (`media`, `anchura`, `sigma_barril`, `hepss.ajustes`...) se quedan como están para no romper las verificaciones.
